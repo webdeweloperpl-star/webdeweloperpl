@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2554f5"/>
-  <text x="32" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#ffffff" letter-spacing="-0.5">Dew</text>
-  <text x="32" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22" fill="#ffffff">PL</text>
+  <rect width="64" height="64" rx="16" fill="#0f1218"/>
+  <rect x="10.5" y="12.5" width="43" height="39" rx="7" fill="none" stroke="#3a4152" stroke-width="3"/>
+  <path d="M10.5 22 H53.5" stroke="#3a4152" stroke-width="3"/>
+  <circle cx="16.5" cy="17.3" r="1.8" fill="#6d8bff"/>
+  <circle cx="22" cy="17.3" r="1.8" fill="#6d8bff"/>
+  <circle cx="27.5" cy="17.3" r="1.8" fill="#6d8bff"/>
+  <path d="M18 29 L24.5 45 L32 33 L39.5 45 L46 29" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
