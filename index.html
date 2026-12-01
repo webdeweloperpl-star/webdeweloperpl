@@ -374,6 +374,7 @@
     }
     .offer-main h3 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
     .offer-main p { font-size: 16px; }
+    .offer-main .offer-price { margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--muted); }
     .offer-list { list-style: none; display: grid; gap: 14px; }
     .offer-list li { display: flex; gap: 12px; font-size: 15px; font-weight: 500; }
     .offer-list svg { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
@@ -489,6 +490,23 @@
       .channel { padding: 16px; gap: 14px; }
       .channel strong { font-size: 16px; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ---------- PASEK CTA (telefon) ---------- */
+    .mbar { display: none; }
+    @media (max-width: 900px) {
+      .mbar {
+        display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+        position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 45;
+        padding: 7px; border: 1px solid var(--border); border-radius: 999px;
+        background: var(--nav-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+        transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none;
+        transition: transform 0.4s cubic-bezier(.22, 1, .36, 1), opacity 0.3s ease;
+      }
+      .mbar.show { transform: none; opacity: 1; pointer-events: auto; }
+      .mbar .btn { padding: 13px 14px; font-size: 15px; white-space: nowrap; gap: 8px; }
+      .mbar svg { width: 18px; height: 18px; flex-shrink: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -644,14 +662,16 @@
           <article class="offer-card offer-main fade">
             <div>
               <span class="badge">Najczęściej wybierane</span>
-              <h3>Strona wizytówka dla Twojej firmy</h3>
-              <p class="muted">Jedna przejrzysta strona, na której klient w kilka sekund widzi, co robisz, ile to kosztuje i jak się z Tobą skontaktować. Projekt pod Twoją markę, nie gotowy szablon.</p>
+              <h3>Strona dla Twojej firmy</h3>
+              <p class="muted">Od prostej wizytówki po rozbudowaną stronę z podstronami dla każdej usługi. Klient w kilka sekund widzi, czym się zajmujesz, dlaczego warto wybrać właśnie Ciebie i jak się z Tobą skontaktować. Zaprojektowana od zera pod Twoją firmę.</p>
+              <p class="offer-price">Od 1500 zł. Dokładna wycena po krótkiej rozmowie.</p>
             </div>
             <ul class="offer-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Projekt do wglądu, zanim podejmiesz decyzję</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dopracowana przede wszystkim pod telefon</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Oferta, cennik, opinie i kontakt w jednym miejscu</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Przyciski do Booksy, telefonu i Messengera</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Projekt do obejrzenia, zanim cokolwiek zdecydujesz</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kontakt jednym kliknięciem: telefon, Messenger lub WhatsApp</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Integracja z systemem rezerwacji online, jeśli go potrzebujesz</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Szybka i czytelna na każdym urządzeniu</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Twoja domena, podłączona i ustawiona przeze mnie</li>
             </ul>
           </article>
           <article class="offer-card fade">
@@ -667,7 +687,7 @@
           <article class="offer-card fade">
             <div class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
             <h3>Opieka i zmiany</h3>
-            <p>Nowy cennik, zdjęcia z ostatnich zabiegów, zmiana godzin otwarcia. Piszesz do mnie, a ja wprowadzam zmiany na stronie.</p>
+            <p>Nowy cennik, zdjęcia z ostatnich realizacji, zmiana godzin otwarcia. Piszesz do mnie, a ja wprowadzam zmiany na stronie.</p>
           </article>
         </div>
       </div>
@@ -817,6 +837,12 @@
     </div>
   </dialog>
 
+  <!-- Pasek CTA na telefonie: po zjechaniu z hero, znika przy Kontakcie -->
+  <div class="mbar" id="mbar" aria-hidden="true" inert>
+    <a href="tel:+48600948664" class="btn btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zadzwoń</a>
+    <a href="#kontakt" class="btn btn-primary">Darmowa wycena</a>
+  </div>
+
   <script>
     // Motyw
     document.getElementById('theme-btn').addEventListener('click', () => {
@@ -836,6 +862,26 @@
     window.addEventListener('scroll', stopHint, { passive: true });
     stopHint();
 
+    // Pasek CTA na telefonie: widoczny poza hero i przed Kontaktem, chowany przy otwartym menu
+    const mbar = document.getElementById('mbar');
+    const heroEl = document.querySelector('.hero');
+    const contactEl = document.getElementById('kontakt');
+    let menuOpen = false, mbarFrame = null;
+    const updateMbar = () => {
+      mbarFrame = null;
+      const vh = window.innerHeight;
+      const pastHero = heroEl.getBoundingClientRect().bottom < vh * 0.35;     // hero prawie zjechał
+      const atContact = contactEl.getBoundingClientRect().top < vh * 0.85;    // Kontakt wchodzi od dołu
+      const show = pastHero && !atContact && !menuOpen;
+      mbar.classList.toggle('show', show);
+      mbar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      mbar.inert = !show;
+    };
+    const queueMbar = () => { if (!mbarFrame) mbarFrame = requestAnimationFrame(updateMbar); };
+    window.addEventListener('scroll', queueMbar, { passive: true });
+    window.addEventListener('resize', queueMbar);
+    updateMbar();
+
     // Menu mobilne
     const burger = document.getElementById('burger');
     const mmenu = document.getElementById('mmenu');
@@ -844,6 +890,8 @@
       mmenu.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', open);
       document.body.style.overflow = open ? 'hidden' : '';
+      menuOpen = open;
+      updateMbar();
     };
     burger.addEventListener('click', () => toggleMenu(!mmenu.classList.contains('open')));
     mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
