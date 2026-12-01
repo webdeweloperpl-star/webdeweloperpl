@@ -473,9 +473,12 @@
         box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
         transition: none; will-change: transform;
       }
-      /* Wejście tylko przez opacity, transform należy do efektu stosu */
+      /* transform należy do efektu stosu, więc podjazd przy wejściu idzie przez osobną właściwość translate
+         (tak jak nagłówek: 18px w górę + opacity, inaczej duże zrzuty "są" wcześniej niż tekst) */
       .work-card.fade, .work-card.fade.on { transform: scale(calc(1 - var(--p) * 0.06)); }
-      .work-card.fade:not(.done) { transition: opacity 0.7s ease-out; }
+      .work-card.fade { translate: 0 18px; }
+      .work-card.fade.on { translate: none; }
+      .work-card.fade:not(.done) { transition: opacity 0.7s ease-out, translate 0.7s ease-out; }
       .offer-main { grid-template-columns: 1fr; gap: 28px; padding: 32px 26px; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
     }
@@ -512,6 +515,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .fade { opacity: 1; transform: none; }
+      .work-card.fade { translate: none; }
       .marquee { overflow-x: auto; }
       html { scroll-behavior: auto; }
     }
@@ -904,6 +908,10 @@
     let frame = null;
     let nextAt = 0; // globalna kolejka: kiedy (performance.now) może wejść kolejny element
     const GAP = 120; // ms między kolejnymi elementami
+    const GAP_JUMP = 35; // po skoku z kotwicy sekcja docelowa wchodzi 2x szybciej (krótszy odstęp i animacja)
+    let gap = GAP;
+    let jumping = false, jumpEnd = null; // przewijanie po kliknięciu w kotwicę (nav, "Napisz do mnie")
+    let skipped = 0; // ile elementów przeskoczyliśmy w trakcie skoku (0 = cel był tuż obok, np. Realizacje pod hero)
 
     const finish = el => {
       el.classList.add('done');
@@ -923,6 +931,13 @@
       if (!pending.size) return;
       const maxIdx = Math.max(...[...pending].map(el => fades.indexOf(el)));
       const now = performance.now();
+      if (jumping) {
+        // W trakcie skoku nie kolejkujemy mijanych sekcji (każdy element dokładał 120 ms czekania).
+        // Co już zjechało nad ekran, pokazujemy od razu; resztą zajmie się endJump po wylądowaniu.
+        while (revealed <= maxIdx && fades[revealed].getBoundingClientRect().bottom < 0) { showInstant(fades[revealed++]); skipped++; }
+        pending.clear();
+        return;
+      }
       for (let i = revealed; i <= maxIdx; i++) {
         const el = fades[i];
         if (el.classList.contains('on')) continue;
@@ -930,8 +945,9 @@
           showInstant(el); // przeskoczony (klik w nav) - bez animacji
         } else {
           const at = Math.max(now, nextAt);
-          nextAt = at + GAP;
+          nextAt = at + gap;
           el.style.transitionDelay = (at - now) + 'ms';
+          if (gap === GAP_JUMP) el.style.transitionDuration = '0.35s'; // po skoku: animacja o połowę krótsza
           el.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') finish(el); });
           el.classList.add('on');
           fadeObs.unobserve(el);
@@ -946,6 +962,34 @@
       if (pending.size && !frame) frame = requestAnimationFrame(flush);
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     fades.forEach(el => fadeObs.observe(el));
+
+    // Koniec skoku: świeża kolejka (bez zaległości z mijanych sekcji) dla tego, co jest teraz na ekranie
+    const endJump = () => {
+      jumping = false;
+      nextAt = 0;
+      // elementy, które zjechały nad ekran dopiero na samym końcu skoku, też liczą się jako przeskoczone
+      while (revealed < fades.length && fades[revealed].getBoundingClientRect().bottom < 0) { showInstant(fades[revealed++]); skipped++; }
+      // szybkie tempo tylko po dalekim skoku (np. Kontakt); bliski cel animuje się normalnie
+      gap = skipped > 0 ? GAP_JUMP : GAP;
+      skipped = 0;
+      fades.slice(revealed).forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.95 && r.bottom > 0) pending.add(el);
+      });
+      if (pending.size && !frame) frame = requestAnimationFrame(flush);
+      setTimeout(() => { gap = GAP; }, 1200); // potem zwykłe tempo przy przewijaniu palcem
+    };
+    const armJumpEnd = ms => { clearTimeout(jumpEnd); jumpEnd = setTimeout(endJump, ms); };
+    document.addEventListener('click', e => {
+      if (!e.target.closest('a[href^="#"]')) return;
+      jumping = true;
+      skipped = 0;
+      armJumpEnd(250); // gdyby strona się nie przewinęła (cel już na ekranie)
+    });
+    // przewijanie trwa, dopóki przychodzą zdarzenia scroll; 70 ms ciszy = wylądowaliśmy
+    window.addEventListener('scroll', () => { if (jumping) armJumpEnd(70); }, { passive: true });
+    // przeglądarki z scrollend (Chrome, Brave, Edge, Firefox) zgłaszają koniec przewijania od razu
+    window.addEventListener('scrollend', () => { if (jumping) { clearTimeout(jumpEnd); endJump(); } });
 
     // Stos kart realizacji (mobile): --p = jak bardzo następna karta przykryła daną (0 do 1)
     const workCards = [...document.querySelectorAll('.work-card')];
