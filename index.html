@@ -348,9 +348,6 @@
     .work-link svg { width: 18px; height: 18px; color: var(--accent); transition: transform 0.2s ease; }
     @media (hover: hover) { .work-card:hover .work-link svg { transform: translate(3px, -3px); } }
 
-    /* Kropki pod kartami (tylko mobile) */
-    .work-dots { display: none; }
-
     /* ---------- OFERTA ---------- */
     .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .offer-card {
@@ -464,23 +461,20 @@
     }
     @media (max-width: 900px) {
       .offer-grid { grid-template-columns: 1fr; }
-      /* Realizacje: przesuwane palcem, widać kawałek następnej karty */
-      .work-grid {
-        flex-wrap: nowrap; justify-content: flex-start; gap: 14px;
-        overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-        margin: 0 calc(var(--pad-x) * -1); padding: 4px var(--pad-x) 6px; scroll-padding: 0 var(--pad-x);
-        scrollbar-width: none;
+      /* Realizacje: stos kart. Każda przykleja się pod navem, następna wjeżdża na nią od dołu,
+         a przykryta lekko się zmniejsza i przyciemnia (JS ustawia --p od 0 do 1) */
+      .work-grid { flex-direction: column; flex-wrap: nowrap; gap: 20px; }
+      .work-card {
+        --p: 0;
+        position: sticky; top: calc(var(--nav-h) + 16px + var(--i, 0) * 8px);
+        transform: scale(calc(1 - var(--p) * 0.06)); transform-origin: 50% 0;
+        filter: brightness(calc(1 - var(--p) * 0.45));
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+        transition: none; will-change: transform;
       }
-      .work-grid::-webkit-scrollbar { display: none; }
-      /* Same przejście opacity: przesunięcie w dół robiłoby pionowy scroll wewnątrz paska */
-      .work-card { flex: 0 0 85%; scroll-snap-align: start; }
-      .work-card.fade { transform: none; }
-      .work-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
-      .work-dots button {
-        width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px;
-        background: var(--border); cursor: pointer; transition: width 0.3s ease, background 0.3s ease;
-      }
-      .work-dots button[aria-current="true"] { width: 24px; background: var(--accent); }
+      /* Wejście tylko przez opacity, transform należy do efektu stosu */
+      .work-card.fade, .work-card.fade.on { transform: scale(calc(1 - var(--p) * 0.06)); }
+      .work-card.fade:not(.done) { transition: opacity 0.7s ease-out; }
       .offer-main { grid-template-columns: 1fr; gap: 28px; padding: 32px 26px; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
     }
@@ -550,15 +544,15 @@
             <div class="marquee">
               <div class="marquee-track">
                 <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/beautyup.webp" alt=""></div>
-                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/labzabawy.webp" alt=""></div>
-                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/orbud.webp" alt=""></div>
                 <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/cnr.webp" alt=""></div>
+                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/orbud.webp" alt=""></div>
                 <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/orlowska.webp" alt=""></div>
+                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/labzabawy.webp" alt=""></div>
                 <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/beautyup.webp" alt="" loading="lazy"></div>
-                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/labzabawy.webp" alt="" loading="lazy"></div>
-                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/orbud.webp" alt="" loading="lazy"></div>
                 <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/cnr.webp" alt="" loading="lazy"></div>
+                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/orbud.webp" alt="" loading="lazy"></div>
                 <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/orlowska.webp" alt="" loading="lazy"></div>
+                <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="img/labzabawy.webp" alt="" loading="lazy"></div>
               </div>
             </div>
           </div>
@@ -598,13 +592,13 @@
               <span class="work-link">beautyupsuwalki.pl<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </div>
           </a>
-          <a class="work-card fade" href="https://labzabawy.webdeweloper.com.pl/" target="_blank" rel="noopener">
-            <div class="work-shot"><img src="img/labzabawy.webp" alt="Strona Laboratorium Zabawy w Suwałkach" loading="lazy" width="1400" height="742"></div>
+          <a class="work-card fade" href="https://centrumnaturalnejrozkoszy.com/" target="_blank" rel="noopener">
+            <div class="work-shot"><img src="img/cnr.webp" alt="Strona Centrum Naturalnej Rozkoszy" loading="lazy" width="1400" height="743"></div>
             <div class="work-body">
-              <span class="work-tag">Eventy dla dzieci · Suwałki</span>
-              <h3 class="work-name">Laboratorium Zabawy</h3>
-              <p class="work-desc">Kolorowa, radosna strona: urodziny, warsztaty i animacje, galeria, FAQ i szybki kontakt przez Messenger.</p>
-              <span class="work-link">labzabawy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <span class="work-tag">Zdrowe słodkości · sklep i catering</span>
+              <h3 class="work-name">Centrum Naturalnej Rozkoszy</h3>
+              <p class="work-desc">Strona z produktami, cateringiem i sklepem online. Apetyczne zdjęcia i jasna ścieżka do zakupu.</p>
+              <span class="work-link">centrumnaturalnejrozkoszy.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </div>
           </a>
           <a class="work-card fade" href="https://orbudmontaze.pl/" target="_blank" rel="noopener">
@@ -616,15 +610,6 @@
               <span class="work-link">orbudmontaze.pl<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </div>
           </a>
-          <a class="work-card fade" href="https://centrumnaturalnejrozkoszy.com/" target="_blank" rel="noopener">
-            <div class="work-shot"><img src="img/cnr.webp" alt="Strona Centrum Naturalnej Rozkoszy" loading="lazy" width="1400" height="743"></div>
-            <div class="work-body">
-              <span class="work-tag">Zdrowe słodkości · sklep i catering</span>
-              <h3 class="work-name">Centrum Naturalnej Rozkoszy</h3>
-              <p class="work-desc">Strona z produktami, cateringiem i sklepem online. Apetyczne zdjęcia i jasna ścieżka do zakupu.</p>
-              <span class="work-link">centrumnaturalnejrozkoszy.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-            </div>
-          </a>
           <a class="work-card fade" href="https://gabinetjolantaorlowska.pl/" target="_blank" rel="noopener">
             <div class="work-shot"><img src="img/orlowska.webp" alt="Strona Gabinetu Kosmetyki i Naturopatii Jolanta Orłowska" loading="lazy" width="1400" height="743"></div>
             <div class="work-body">
@@ -634,9 +619,16 @@
               <span class="work-link">gabinetjolantaorlowska.pl<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </div>
           </a>
+          <a class="work-card fade" href="https://labzabawy.webdeweloper.com.pl/" target="_blank" rel="noopener">
+            <div class="work-shot"><img src="img/labzabawy.webp" alt="Strona Laboratorium Zabawy w Suwałkach" loading="lazy" width="1400" height="742"></div>
+            <div class="work-body">
+              <span class="work-tag">Eventy dla dzieci · Suwałki</span>
+              <h3 class="work-name">Laboratorium Zabawy</h3>
+              <p class="work-desc">Kolorowa, radosna strona: urodziny, warsztaty i animacje, galeria, FAQ i szybki kontakt przez Messenger.</p>
+              <span class="work-link">labzabawy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </div>
+          </a>
         </div>
-        <!-- Kropki karuzeli realizacji na telefonie (wypełnia JS) -->
-        <div class="work-dots" id="work-dots"></div>
       </div>
     </section>
 
@@ -901,40 +893,36 @@
       pending.clear();
     };
 
-    // Realizacje na telefonie przewijają się w bok: karty poza ekranem nigdy nie "wejdą" w widok,
-    // więc pierwsza widoczna karta odsłania całą serię (kolejka i tak idzie po kolei)
-    const workGrid = document.querySelector('.work-grid');
-    const workCards = [...workGrid.querySelectorAll('.work-card')];
-    const fadeTarget = el =>
-      workCards.includes(el) && workGrid.scrollWidth > workGrid.clientWidth ? workCards[workCards.length - 1] : el;
-
     const fadeObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) pending.add(fadeTarget(entry.target)); });
+      entries.forEach(entry => { if (entry.isIntersecting) pending.add(entry.target); });
       if (pending.size && !frame) frame = requestAnimationFrame(flush);
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     fades.forEach(el => fadeObs.observe(el));
 
-    // Kropki karuzeli realizacji (mobile): aktywna wg pozycji przewinięcia, klik przewija do karty
-    const dotsBox = document.getElementById('work-dots');
-    const dots = workCards.map((card, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Realizacja ' + (i + 1) + ' z ' + workCards.length);
-      b.addEventListener('click', () => workGrid.scrollTo({ left: card.offsetLeft - workCards[0].offsetLeft, behavior: 'smooth' }));
-      dotsBox.appendChild(b);
-      return b;
-    });
-    let dotsFrame = null;
-    const updateDots = () => {
-      dotsFrame = null;
-      const step = workCards[1].offsetLeft - workCards[0].offsetLeft;
-      const max = workGrid.scrollWidth - workGrid.clientWidth;
-      // na samym końcu ostatnia kropka, nawet gdy ostatnia karta nie dojedzie do lewej krawędzi
-      const idx = workGrid.scrollLeft >= max - 2 ? workCards.length - 1 : Math.round(workGrid.scrollLeft / step);
-      dots.forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
+    // Stos kart realizacji (mobile): --p = jak bardzo następna karta przykryła daną (0 do 1)
+    const workCards = [...document.querySelectorAll('.work-card')];
+    const stackMq = window.matchMedia('(max-width: 900px)');
+    const calmMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    workCards.forEach((card, i) => card.style.setProperty('--i', i));
+    let stackFrame = null;
+    const updateStack = () => {
+      stackFrame = null;
+      const on = stackMq.matches && !calmMq.matches;
+      workCards.forEach((card, i) => {
+        const next = workCards[i + 1];
+        let p = 0;
+        if (on && next) {
+          const top = card.getBoundingClientRect().top;
+          const dist = next.getBoundingClientRect().top - top;
+          p = Math.min(1, Math.max(0, 1 - dist / card.offsetHeight));
+        }
+        card.style.setProperty('--p', p.toFixed(3));
+      });
     };
-    workGrid.addEventListener('scroll', () => { if (!dotsFrame) dotsFrame = requestAnimationFrame(updateDots); }, { passive: true });
-    updateDots();
+    const queueStack = () => { if (!stackFrame) stackFrame = requestAnimationFrame(updateStack); };
+    window.addEventListener('scroll', queueStack, { passive: true });
+    window.addEventListener('resize', queueStack);
+    updateStack();
 
     // Polityka prywatności
     const pp = document.getElementById('pp');
